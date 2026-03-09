@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AssistMate Travel - Booking</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Booking Form</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+    </nav>
+</header>
+
+<section>
+
+<h2>Complete Your Booking</h2>
+
+<form action="https://formsubmit.co/vincentpacursa@gmail.com" method="POST">
+
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_subject" value="New Booking - AssistMate Travel">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="thankyou.html">
+
+<input type="hidden" id="selectedService" name="Service">
+
+<p id="serviceTitle" style="font-weight:bold; margin-bottom:20px;"></p>
+
+<input type="text" name="Full_Name" placeholder="Full Name" required>
+<input type="email" name="Email" placeholder="Email Address" required>
+<input type="text" name="Destination" placeholder="Destination" required>
+<input type="date" name="Travel_Date" required>
+<textarea name="Additional_Details" placeholder="Additional Details"></textarea>
+
+<button type="submit">Submit Booking</button>
+
+</form>
+
+</section>
+
+<footer>
+    <p>© 2026 AssistMate Travel</p>
+</footer>
+
+<script>
+// Get service from URL
+const params = new URLSearchParams(window.location.search);
+const service = params.get("service");
+
+if(service){
+    document.getElementById("selectedService").value = service;
+    document.getElementById("serviceTitle").innerText =
+        "Selected Service: " + service;
+}
+
+// Fade animation
+const sections = document.querySelectorAll("section");
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, { threshold: 0.2 });
+
+sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
